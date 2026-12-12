@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 
 from app.api.routers import (
     applications,
@@ -63,6 +64,18 @@ app.add_middleware(
 )
 
 
+@app.get("/", tags=["Health"])
+def root():
+    return {
+        "status": "ok",
+        "app": settings.APP_NAME,
+        "environment": settings.APP_ENV,
+        "docs": "/api/docs",
+        "health": "/api/health",
+    }
+
+
+@app.get("/health", tags=["Health"])
 @app.get("/api/health", tags=["Health"])
 def health_check():
     return {
@@ -70,6 +83,11 @@ def health_check():
         "app": settings.APP_NAME,
         "environment": settings.APP_ENV,
     }
+
+
+@app.get("/docs", include_in_schema=False)
+def docs_redirect():
+    return RedirectResponse(url="/api/docs")
 
 
 api_prefix = settings.API_PREFIX.rstrip("/")
