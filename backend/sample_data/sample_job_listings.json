@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Senior Python & NLP Engineer",
+    "company": "Vanguard Talent Labs (Sample)",
+    "location": "San Francisco, CA",
+    "work_mode": "hybrid",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Natural Language Processing",
+      "Scikit-learn"
+    ],
+    "salary_text": "$135,000 - $170,000 / year"
+  },
+  {
+    "title": "Full-Stack TypeScript & React Developer",
+    "company": "Northstar Cloud Systems (Sample)",
+    "location": "Remote (US)",
+    "work_mode": "remote",
+    "required_skills": [
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "REST API",
+      "Git"
+    ],
+    "salary_text": "$115,000 - $145,000 / year"
+  }
+]
